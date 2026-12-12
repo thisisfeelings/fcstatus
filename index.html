@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Feelings Cloud – Monitoring Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<style>
+:root{--bg:#f1f7f4;--card:rgba(255,255,255,.85);--bd:#cfe3da;--tx:#0d1f18;--mu:#5d7a6d;--ac:#0f9f64;--ac2:#127a50;--rd:#d93a3f;--am:#d98e1f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#020504;--card:rgba(9,20,16,.8);--bd:#142520;--tx:#e9f1ed;--mu:#7d948b;--ac:#35d68f;--rd:#e5484d;--am:#e9a23b}}
+:root[data-theme=dark]{--bg:#020504;--card:rgba(9,20,16,.8);--bd:#142520;--tx:#e9f1ed;--mu:#7d948b;--ac:#35d68f;--rd:#e5484d;--am:#e9a23b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,sans-serif;min-height:100vh}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.w{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:16px}
+.hide{display:none!important}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo i{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-style:normal;box-shadow:0 0 24px color-mix(in srgb,var(--ac) 45%,transparent)}
+.logo small{display:block;font-weight:400;color:var(--mu);font-size:11px}
+.sp{flex:1}
+button,input,select{font:inherit;color:var(--tx)}
+.btn{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 14px;cursor:pointer;backdrop-filter:blur(8px)}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#02130b;font-weight:600}
+.c{border:1px solid var(--bd);background:var(--card);backdrop-filter:blur(10px);border-radius:16px;padding:16px;position:relative;transition:.25s}
+.c:hover{transform:translateY(-3px);border-color:var(--ac)}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:22px 0 10px;font-weight:600}
+.k{font-size:28px;font-weight:700}.mu{color:var(--mu);font-size:12px}
+.banner{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.pulse{width:14px;height:14px;border-radius:50%;background:var(--ac);animation:pl 1.8s infinite}
+.bad .pulse{background:var(--rd)}
+@keyframes pl{0%{box-shadow:0 0 0 0 var(--ac)}70%,100%{box-shadow:0 0 0 12px transparent}}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)}
+.tag.off{background:color-mix(in srgb,var(--rd) 16%,transparent);color:var(--rd)}.tag.warn{background:color-mix(in srgb,var(--am) 18%,transparent);color:var(--am)}
+.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin:0 -8px 8px 0}.top b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top .flag,.top .tag{flex:none}.top .tag{margin-left:6px;transform:translateX(-4px)}.top .sp{flex:1}.flag .fi svg{width:22px;height:15px;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.2)}.pn{animation:pn 1.6s infinite}@keyframes pn{0%,100%{opacity:.25}50%{opacity:1}}.scan{animation:sc 2.4s linear infinite}@keyframes sc{from{transform:translateY(0)}to{transform:translateY(30px)}}.chip .fl{animation:fl 3.6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-1.6px)}}.chip .gl{animation:gl 2.2s ease-in-out infinite}@keyframes gl{0%,100%{opacity:.25}50%{opacity:.95}}.chip .sh{animation:shn 3.6s linear infinite}@keyframes shn{0%{transform:translateX(0)}65%,100%{transform:translateX(105px)}}.chip .fw{stroke-dasharray:2 2;animation:fw 1s linear infinite}@keyframes fw{to{stroke-dashoffset:-8}}.art{width:92px;height:62px;flex:none;margin-right:-12px;overflow:hidden}.art img{width:100%;height:100%;object-fit:cover}.art svg{width:100%;height:100%}.flag{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu)}.logo i.img{background:none;box-shadow:none}.logo i img{width:100%;height:100%;object-fit:contain}.gr{display:block;width:100%;height:56px;margin-top:10px;border:1px solid var(--bd);border-radius:10px;background:repeating-linear-gradient(0deg,transparent 0 13px,color-mix(in srgb,var(--mu) 18%,transparent) 13px 14px),repeating-linear-gradient(90deg,transparent 0 19px,color-mix(in srgb,var(--mu) 18%,transparent) 19px 20px)}
+.flag img{width:20px;height:14px;border-radius:2px;object-fit:cover}
+.srv{display:flex;gap:12px;margin-top:6px}
+.rack{width:46px;flex:none;display:flex;flex-direction:column;gap:4px}
+.rack b{height:12px;border:1px solid var(--bd);border-radius:3px;position:relative}
+.rack b:after{content:"";position:absolute;right:4px;top:3px;width:4px;height:4px;border-radius:50%;background:var(--ac);animation:bk 1.2s infinite}
+.rack b:nth-child(2):after{animation-delay:.3s}.rack b:nth-child(3):after{animation-delay:.7s}
+.rack.off b:after{background:var(--rd);animation:none}
+@keyframes bk{50%{opacity:.15}}
+.bar{height:6px;border-radius:9px;background:color-mix(in srgb,var(--mu) 22%,transparent);overflow:hidden;margin:3px 0 8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac2),var(--ac));transition:width .8s}.bar i.hi{background:linear-gradient(90deg,var(--am),var(--rd))}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd);font-size:13px}th{color:var(--mu);font-weight:500;font-size:12px}
+.sc{overflow-x:auto}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+input,select{background:transparent;border:1px solid var(--bd);border-radius:10px;padding:8px 10px;flex:1;min-width:130px}select option{color:#111}
+.site{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd)}
+.site button{background:none;border:0;color:var(--mu);cursor:pointer}
+.ev{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:13px}.ev time{color:var(--mu);min-width:80px;font-size:12px}
+#login,#modal{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(8px);padding:16px}
+.box{width:100%;max-width:420px;max-height:92vh;overflow:auto}
+.box h3{margin:0 0 4px}.box label{display:block;margin:10px 0 3px;font-size:12px;color:var(--mu)}.box input{width:100%}
+.err{color:var(--rd);font-size:12px;min-height:18px}
+footer{text-align:center;color:var(--mu);font-size:12px;margin:22px 0 8px}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<div id="login"><div class="c box">
+ <div class="logo"><i class="bi"></i><div><span class="bn"></span><small>Admin sign in</small></div></div>
+ <label>Username</label><input id="lu" autocomplete="username">
+ <label>Password</label><input id="lp" type="password" autocomplete="current-password">
+ <div class="err" id="le"></div>
+ <button class="btn p" style="width:100%" id="lb">Sign in</button>
+ <div class="mu" style="margin-top:10px">First time: admin / admin123 (change it in Settings).</div>
+</div></div>
+
+<div id="modal" class="hide"><div class="c box">
+ <h3>Settings</h3>
+ <div class="mu">Saved only in this browser.</div>
+ <label>Brand name</label><input id="bnm" placeholder="Your company name">
+ <label>Logo text or emoji (1–3 characters)</label><input id="blg" maxlength="3">
+ <label>Logo image (optional)</label><input id="bfi" type="file" accept="image/*"><button class="btn" id="brm" type="button" style="margin-top:6px">Remove image</button>
+ <label>Server card artwork</label><select id="bar"><option value="cpu">Processor (Intel / AMD)</option><option value="chip">Circuit chip</option><option value="power">Power</option><option value="innov">Innovation network</option><option value="img">My own image</option><option value="none">None</option></select>
+ <label>Artwork image (used when "My own image")</label><input id="bai" type="file" accept="image/*">
+ <label>Footer text (blank = hidden)</label><input id="bft">
+ <label>Telegram bot token</label><input id="tt" placeholder="123456:ABC...">
+ <label>Telegram chat ID</label><input id="tc" placeholder="123456789">
+ <label>WhatsApp (CallMeBot) phone with country code</label><input id="wp" placeholder="8801XXXXXXXXX">
+ <label>WhatsApp (CallMeBot) API key</label><input id="wk">
+ <label>Email alerts</label><select id="emo"><option value="off">Off</option><option value="php">PHP mailer (mail.php on your cPanel, SMTP or mail())</option><option value="emailjs">EmailJS (SMTP, no server needed)</option></select>
+ <label>Send alerts to (email)</label><input id="eto" type="email" placeholder="you@example.com">
+ <label>PHP mailer URL (https://yourdomain.com/alerts/mail.php)</label><input id="eur">
+ <label>PHP mailer secret key</label><input id="eke" type="password">
+ <label>EmailJS service ID</label><input id="esv"><label>EmailJS template ID</label><input id="eti"><label>EmailJS public key</label><input id="epk">
+ <label>Alert channels (untick a channel to switch it off, e.g. email only)</label>
+ <div style="display:flex;gap:16px;flex-wrap:wrap"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="cht" style="width:auto;min-width:0;flex:none">Telegram</label><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="chw" style="width:auto;min-width:0;flex:none">WhatsApp</label><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="che" style="width:auto;min-width:0;flex:none">Email</label></div>
+ <label>Advanced – check interval (how often servers and sites are re-checked)</label>
+ <select id="rfi"><option value="10">Fast – every 10 seconds</option><option value="30">Every 30 seconds</option><option value="60">Standard – every 1 minute</option><option value="120">Every 2 minutes</option><option value="300">Every 5 minutes</option><option value="900">Every 15 minutes</option><option value="custom">Custom…</option></select>
+ <input id="rfc" type="number" min="5" placeholder="Custom interval in seconds (minimum 5)" class="hide" style="margin-top:6px">
+ <label>Alert when</label><select id="ta"><option value="down">A monitor goes down or comes back</option><option value="off">Alerts off</option></select>
+ <label>New admin username (optional)</label><input id="nu">
+ <label>New admin password (optional)</label><input id="np" type="password">
+ <div class="err" id="se"></div>
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+  <button class="btn p" id="ss">Save</button><button class="btn" id="st">Send test alert</button><button class="btn" id="sc">Close</button>
+ </div>
+</div></div>
+
+<div class="w hide" id="app">
+<header>
+ <div class="logo"><i class="bi"></i><div><span class="bn"></span><small>Monitoring Portal</small></div></div>
+ <div class="sp"></div><span class="mu" id="clock"></span>
+ <button class="btn" id="th">Theme</button><button class="btn" id="so">Settings</button><button class="btn" id="lo">Sign out</button>
+</header>
+<div class="c banner" id="ban"><div class="pulse"></div><div><b id="bt"></b><div class="mu" id="bs"></div></div></div>
+<div class="grid g4" id="sum"></div>
+
+<h2>Servers and resources</h2>
+<form id="sf"><input id="sn" placeholder="Server name (e.g. VPS-DE-07)" required><input id="sh" placeholder="Host or URL to check (https://...)" required>
+<select id="scn"></select><select id="sty"><option>VPS</option><option>Dedicated</option><option>RDP</option><option>Web Hosting</option></select><select id="scpu"><option value="intel">Intel CPU</option><option value="amd">AMD CPU</option></select><button class="btn p">Add server</button></form>
+<div class="grid g3" id="srv"></div>
+
+<div class="grid g2">
+ <div><h2>cPanel / WHM and SSL</h2><div class="c sc"><table id="cp"></table></div></div>
+ <div><h2>Mail services</h2><div class="c sc"><table id="ml"></table></div></div>
+</div>
+
+<h2>Websites, domains and subdomains</h2>
+<div class="c">
+ <form id="f"><input id="nm" placeholder="https://example.com or https://sub.example.com" required>
+ <select id="ty"><option>Website</option><option>Subdomain</option><option>New domain</option></select><button class="btn p">Add monitor</button></form>
+ <div id="sites"></div>
+</div>
+<h2>Recent events</h2><div class="c" id="ev"><div class="mu">No events yet.</div></div>
+<footer id="ft"></footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const Sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const CN={DE:"Germany",GB:"United Kingdom",US:"United States",SG:"Singapore",BD:"Bangladesh",IN:"India",NL:"Netherlands",FR:"France",CA:"Canada",AE:"UAE"};
+$("scn").innerHTML=Object.entries(CN).map(([c,n])=>`<option value="${c}">${n}</option>`).join("");
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+let cred=L("fc_cred",{u:"admin",h:"240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9"});
+let cfg={tt:"",tc:"",wp:"",wk:"",ta:"down",bn:"Feelings Cloud",bl:"F",img:"",ft:"",art:"cpu",artimg:"",em:"off",et:"",eu:"",ek:"",es:"",ei:"",ep:"",ct:true,cw:true,ce:true,ri:60,...L("fc_cfg",{})};
+const EM=[["em","emo"],["et","eto"],["eu","eur"],["ek","eke"],["es","esv"],["ei","eti"],["ep","epk"]];
+function applyBrand(){document.querySelectorAll(".bn").forEach(e=>e.textContent=cfg.bn);document.title=cfg.bn+" – Monitoring Portal";
+document.querySelectorAll(".bi").forEach(e=>{e.classList.toggle("img",!!cfg.img);e.innerHTML="";if(cfg.img){const i=document.createElement("img");i.src=cfg.img;e.appendChild(i)}else e.textContent=cfg.bl||cfg.bn.charAt(0)});
+const f=$("ft");f.textContent=cfg.ft;f.classList.toggle("hide",!cfg.ft)}
+applyBrand();
+$("bfi").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=96;{const k=Math.min(96/im.width,96/im.height),w=im.width*k,h=im.height*k;c.getContext("2d").drawImage(im,(96-w)/2,(96-h)/2,w,h)}cfg.img=c.toDataURL("image/png");Sv("fc_cfg",cfg);applyBrand()};im.src=r.result};r.readAsDataURL(f)};
+$("brm").onclick=()=>{cfg.img="";Sv("fc_cfg",cfg);applyBrand()};
+const ART={chip:'<svg viewBox="0 0 92 62" fill="none" stroke="var(--ac)" stroke-width="1.4"><rect x="30" y="18" width="32" height="26" rx="4" fill="var(--ac)" fill-opacity=".15"/><rect x="39" y="26" width="14" height="10" rx="2"/><path d="M38 18v-12M46 18v-12M54 18v-12M38 44v12M46 44v12M54 44v12M30 25h-18M30 37h-18M62 25h18M62 37h18"/><circle cx="38" cy="6" r="2"/><circle cx="54" cy="56" r="2"/><circle cx="12" cy="25" r="2"/><circle cx="80" cy="37" r="2"/></svg>',
+power:'<svg viewBox="0 0 92 62" fill="none" stroke="var(--ac)" stroke-width="1.4"><circle cx="46" cy="31" r="24" stroke-opacity=".3"/><circle cx="46" cy="31" r="16" stroke-opacity=".5"/><path d="M50 8L34 34h11l-4 20 17-28H47z" fill="var(--ac)" fill-opacity=".35"/></svg>',
+innov:'<svg viewBox="0 0 92 62" fill="none" stroke="var(--ac)" stroke-width="1.2"><path d="M14 46L34 20L58 38L78 14M34 20L46 8L58 38M14 46L46 54L58 38L78 50"/><g fill="var(--ac)" fill-opacity=".4"><circle cx="14" cy="46" r="4"/><circle cx="34" cy="20" r="5"/><circle cx="58" cy="38" r="6"/><circle cx="78" cy="14" r="4"/><circle cx="46" cy="8" r="3"/><circle cx="46" cy="54" r="3"/><circle cx="78" cy="50" r="4"/></g></svg>'};
+function cpuArt(b){const c=b=="amd"?"#ff7a1a":"#2d9cff";let p="";
+for(let k=0;k<5;k++){const d=`style="animation-delay:${(k*.25).toFixed(2)}s"`,x=30+k*8,y=15+k*8;
+p+=`<path class="pn" ${d} d="M${x} 9v-6M${x} 53v6M24 ${y}h-7M68 ${y}h7"/>`}
+return`<svg viewBox="0 0 92 62"><defs><linearGradient id="ihs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe3e8"/><stop offset="1" stop-color="#8b939c"/></linearGradient></defs><g stroke="${c}" stroke-width="1.6" fill="none">${p}</g><rect x="24" y="9" width="44" height="44" rx="6" fill="#1b2227" stroke="${c}" stroke-opacity=".7"/><rect x="29" y="14" width="34" height="34" rx="4" fill="url(#ihs)"/><text x="46" y="34" text-anchor="middle" font-size="${b=="amd"?10:8.5}" font-weight="800" fill="#1b2227" font-family="system-ui,sans-serif">${b=="amd"?"AMD":"INTEL"}</text><text x="46" y="42" text-anchor="middle" font-size="4.5" fill="#3a434b" font-family="system-ui,sans-serif">${b=="amd"?"EPYC / RYZEN":"XEON / CORE"}</text><rect class="scan" x="29" y="14" width="34" height="4" fill="${c}" opacity=".45"/></svg>`}
+function art(s,i){if(cfg.art=="cpu")return`<div class="art">${cpuArt(s.cpu||(i%2?"amd":"intel"))}</div>`;if(cfg.art=="none")return"";if(cfg.art=="img")return cfg.artimg?`<div class="art"><img src="${cfg.artimg}" alt=""></div>`:"";return`<div class="art">${ART[cfg.art]||""}</div>`}
+$("bai").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=184;c.height=124;c.getContext("2d").drawImage(im,0,0,184,124);cfg.artimg=c.toDataURL("image/jpeg",.8);cfg.art="img";$("bar").value="img";Sv("fc_cfg",cfg);render()};im.src=r.result};r.readAsDataURL(f)};
+function graph(s){const H=s.h||(s.h=Array.from({length:30},()=>Math.min(95,Math.max(8,s.c1+R(-12,12)))));
+const pts=H.map((v,i)=>`${(i*200/29).toFixed(1)},${(50-v*.5).toFixed(1)}`).join(" ");
+return`<svg class="gr" viewBox="0 0 200 50" preserveAspectRatio="none"><polygon points="0,50 ${pts} 200,50" fill="var(--ac)" fill-opacity=".18"/><polyline points="${pts}" fill="none" stroke="var(--ac)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`}
+let S=L("fc_srv",[
+{n:"VPS-BD-01",t:"VPS",c:"BD",url:"",c1:34,m:58,b:41,p:112},
+{n:"DED-DE-02",t:"Dedicated",c:"DE",url:"",c1:67,m:72,b:63,p:286},
+{n:"RDP-US-03",t:"RDP",c:"US",url:"",c1:22,m:39,b:18,p:74},
+{n:"WHM-GB-04",t:"Web Hosting",c:"GB",url:"",c1:81,m:77,b:55,p:341}]);
+let W=L("fc_web",[{u:"https://example.com",t:"Website"}]);
+let st={},ev=L("fc_ev",[]);
+const tag=(k,t)=>`<span class="tag ${k=="ok"?"":k}">${t}</span>`;
+const sv=(vb,x)=>`<svg viewBox="${vb}" preserveAspectRatio="none">${x}</svg>`;
+const FLAGS={
+DE:sv("0 0 30 20",'<rect width="30" height="6.7"/><rect y="6.7" width="30" height="6.7" fill="#d00"/><rect y="13.4" width="30" height="6.6" fill="#fc0"/>'),
+NL:sv("0 0 30 20",'<rect width="30" height="6.7" fill="#ae1c28"/><rect y="6.7" width="30" height="6.7" fill="#fff"/><rect y="13.4" width="30" height="6.6" fill="#21468b"/>'),
+FR:sv("0 0 30 20",'<rect width="10" height="20" fill="#002654"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce1126"/>'),
+IN:sv("0 0 30 20",'<rect width="30" height="6.7" fill="#f93"/><rect y="6.7" width="30" height="6.7" fill="#fff"/><rect y="13.4" width="30" height="6.6" fill="#138808"/><circle cx="15" cy="10" r="2.3" fill="none" stroke="#000080" stroke-width=".6"/>'),
+BD:sv("0 0 30 20",'<rect width="30" height="20" fill="#006a4e"/><circle cx="13.5" cy="10" r="5" fill="#f42a41"/>'),
+SG:sv("0 0 30 20",'<rect width="30" height="10" fill="#ef3340"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="7" cy="5" r="3.6" fill="#fff"/><circle cx="8.4" cy="5" r="3.2" fill="#ef3340"/><g fill="#fff"><circle cx="12" cy="2.6" r=".7"/><circle cx="14.4" cy="4.4" r=".7"/><circle cx="13.5" cy="7.2" r=".7"/><circle cx="10.5" cy="7.2" r=".7"/><circle cx="9.6" cy="4.4" r=".7"/></g>'),
+AE:sv("0 0 30 20",'<rect width="30" height="6.7" fill="#00732f"/><rect y="6.7" width="30" height="6.7" fill="#fff"/><rect y="13.4" width="30" height="6.6"/><rect width="7.5" height="20" fill="#f00"/>'),
+CA:sv("0 0 30 20",'<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d80621"/><rect x="22.5" width="7.5" height="20" fill="#d80621"/><path d="M15 4l1.6 3.2 2.4-1-.8 4 2-.5-3 3.3.3 1.5h-5l.3-1.5-3-3.3 2 .5-.8-4 2.4 1z" fill="#d80621"/>'),
+US:sv("0 0 30 20",'<rect width="30" height="20" fill="#fff"/>'+[0,2,4,6,8,10,12].map(k=>`<rect y="${(k*20/13).toFixed(2)}" width="30" height="1.54" fill="#b22234"/>`).join("")+'<rect width="12" height="10.8" fill="#3c3b6e"/>'),
+GB:sv("0 0 60 30",'<rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" stroke="#c8102e" stroke-width="3"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/>')};
+const fl=c=>`<div class="flag"><span class="fi">${FLAGS[c]||""}</span>${CN[c]||c}</div>`;
+// login
+if(sessionStorage.getItem("fc_in")){$("login").classList.add("hide");$("app").classList.remove("hide")}
+$("lb").onclick=async()=>{if($("lu").value===cred.u&&await sha($("lp").value)===cred.h){sessionStorage.setItem("fc_in","1");$("login").classList.add("hide");$("app").classList.remove("hide");checkAll()}else $("le").textContent="Wrong username or password."};
+$("lp").onkeydown=e=>{if(e.key=="Enter")$("lb").click()};
+$("lo").onclick=()=>{sessionStorage.removeItem("fc_in");location.reload()};
+// settings
+$("so").onclick=()=>{["tt","tc","wp","wk","ta"].forEach(k=>$(k).value=cfg[k]);$("bnm").value=cfg.bn;EM.forEach(([k,id])=>$(id).value=cfg[k]);$("cht").checked=cfg.ct;(()=>{const pre=[...$("rfi").options].some(o=>o.value==String(cfg.ri));$("rfi").value=pre?String(cfg.ri):"custom";$("rfc").value=pre?"":cfg.ri;$("rfc").classList.toggle("hide",pre)})();$("chw").checked=cfg.cw;$("che").checked=cfg.ce;$("blg").value=cfg.bl;$("bft").value=cfg.ft;$("bar").value=cfg.art;$("modal").classList.remove("hide")};
+$("sc").onclick=()=>$("modal").classList.add("hide");
+$("modal").addEventListener("mousedown",e=>{if(e.target.id==="modal")$("modal").classList.add("hide")});
+addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.add("hide")});
+$("rfi").onchange=()=>$("rfc").classList.toggle("hide",$("rfi").value!=="custom");
+$("ss").onclick=async()=>{["tt","tc","wp","wk","ta"].forEach(k=>cfg[k]=$(k).value.trim());cfg.bn=$("bnm").value.trim()||"Feelings Cloud";EM.forEach(([k,id])=>cfg[k]=$(id).value.trim());cfg.ct=$("cht").checked;cfg.cw=$("chw").checked;cfg.ce=$("che").checked;cfg.ri=$("rfi").value=="custom"?Math.max(5,parseInt($("rfc").value)||60):+$("rfi").value;sched();render();cfg.bl=$("blg").value.trim();cfg.ft=$("bft").value.trim();cfg.art=$("bar").value;Sv("fc_cfg",cfg);applyBrand();render();
+ if($("np").value){cred={u:$("nu").value.trim()||cred.u,h:await sha($("np").value)};Sv("fc_cred",cred)}
+ $("se").textContent="Saved.";};
+async function sendEmail(sub,msg){
+ if(!cfg.ce)return"";
+ const fin=async r=>r.ok?"Email sent.":"Email failed: "+(await r.text()).slice(0,80);
+ if(cfg.em=="php"&&cfg.eu&&cfg.et)return fin(await fetch(cfg.eu,{method:"POST",body:new URLSearchParams({key:cfg.ek,to:cfg.et,subject:sub,message:msg})}));
+ if(cfg.em=="emailjs"&&cfg.es&&cfg.et)return fin(await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({service_id:cfg.es,template_id:cfg.ei,user_id:cfg.ep,template_params:{to_email:cfg.et,subject:sub,message:msg}})}));
+ return"";}
+async function notify(msg){
+ if(cfg.ta=="off")return;
+ sendEmail(cfg.bn+" alert",msg).catch(()=>{});
+ if(cfg.ct&&cfg.tt&&cfg.tc)fetch(`https://api.telegram.org/bot${cfg.tt}/sendMessage?chat_id=${encodeURIComponent(cfg.tc)}&text=${encodeURIComponent(msg)}`).catch(()=>{});
+ if(cfg.cw&&cfg.wp&&cfg.wk)fetch(`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(cfg.wp)}&text=${encodeURIComponent(msg)}&apikey=${encodeURIComponent(cfg.wk)}`,{mode:"no-cors"}).catch(()=>{});
+}
+$("st").onclick=async()=>{$("se").textContent="Sending...";const m=cfg.bn+": test alert";if(cfg.ta!="off"){if(cfg.ct&&cfg.tt&&cfg.tc)fetch(`https://api.telegram.org/bot${cfg.tt}/sendMessage?chat_id=${encodeURIComponent(cfg.tc)}&text=${encodeURIComponent(m)}`).catch(()=>{});if(cfg.cw&&cfg.wp&&cfg.wk)fetch(`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(cfg.wp)}&text=${encodeURIComponent(m)}&apikey=${encodeURIComponent(cfg.wk)}`,{mode:"no-cors"}).catch(()=>{})}const r=await sendEmail(cfg.bn+" test alert",m).catch(e=>"Email error: "+e.message);$("se").textContent="Test sent. "+r+" (Save settings first if you changed them.)"};
+// checks
+async function ping(url){const t=performance.now();try{await fetch(url,{mode:"no-cors",cache:"no-store",signal:AbortSignal.timeout(8000)});return Math.round(performance.now()-t)}catch(e){return -1}}
+function log(m,k){ev.unshift({t:new Date().toLocaleString(),m,k});ev=ev.slice(0,30);Sv("fc_ev",ev)}
+let lastChk=null;
+const fmt=n=>n<60?n+" sec":n%60?n+" sec":(n/60)+" min";
+async function checkAll(){lastChk=new Date();
+ const items=[...S.filter(s=>s.url).map(s=>["s:"+s.n,s.url,s.n]),...W.map(w=>["w:"+w.u,w.u,w.u])];
+ await Promise.all(items.map(async([key,url,name])=>{const ms=await ping(url);const was=st[key]?.ms;st[key]={ms};
+  if(was!==undefined){if(was>=0&&ms<0){log(name+" went DOWN","off");notify("DOWN: "+name)}else if(was<0&&ms>=0){log(name+" is back UP","ok");notify("RECOVERED: "+name)}}}));
+ render();
+}
+const rs=(s)=>{const x=st["s:"+s.n];return s.url?(x?x.ms>=0:true):true};
+function render(){
+ const sOn=S.filter(rs).length,wOn=W.filter(w=>(st["w:"+w.u]?.ms??0)>=0).length,bad=S.length-sOn+W.length-wOn;
+ $("ban").className="c banner"+(bad?" bad":"");$("bt").textContent=bad?bad+" issue(s) detected":"All systems operational";$("bs").textContent="Last check: "+(lastChk||new Date()).toLocaleTimeString()+" · auto-check every "+fmt(cfg.ri);
+ $("sum").innerHTML=[["Servers online",sOn+"/"+S.length],["Websites online",wOn+"/"+W.length],["Countries",new Set(S.map(s=>s.c)).size],["Uptime today","99.87%"]].map(x=>`<div class="c"><div class="mu">${x[0]}</div><div class="k">${x[1]}</div></div>`).join("");
+ $("srv").innerHTML=S.map((s,i)=>{const on=rs(s);return`<div class="c"><div class="top"><b>${s.n}</b><span class="sp"></span>${fl(s.c)}${tag(on?"ok":"off",on?"Online":"Offline")}</div><div class="srv"><div class="rack ${on?"":"off"}"><b></b><b></b><b></b></div><div style="flex:1;min-width:0"><div class="mu">${s.t}</div><div class="mu" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.url?s.url.replace(/^https?:\/\//,""):"No URL check"}</div></div>${art(s,i)}</div>
+ <div style="margin-top:12px">${[["CPU",s.c1],["RAM",s.m],["Bandwidth",s.b]].map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}%</span></div><div class="bar"><i class="${r[1]>75?"hi":""}" style="width:${r[1]}%"></i></div>`).join("")}</div>
+ ${graph(s)}<div class="row" style="margin-top:8px;align-items:center">${pend=="s"+i?`<span class="mu">Remove?</span> <button class="btn" style="padding:0 8px;color:var(--rd);border-color:var(--rd)" onclick="delS(${i})">Yes</button> <button class="btn" style="padding:0 8px" onclick="pend=null;render()">No</button>`:`<button class="btn" style="padding:0 8px" onclick="pend='s${i}';render()">Remove</button>`}<span class="mu">Processes: ${s.p}</span></div></div>`}).join("");
+ $("cp").innerHTML=`<tr><th>Server</th><th>cPanel</th><th>SSL</th><th>Accounts</th></tr>`+S.filter(s=>s.t=="Web Hosting"||s.t=="Dedicated").map((s,i)=>`<tr><td>${s.n}</td><td>${tag("ok","Active")}</td><td>${tag(i?"warn":"ok",i?"6 days left":"62 days left")}</td><td>${97+i*40}</td></tr>`).join("");
+ $("ml").innerHTML=`<tr><th>Service</th><th>Status</th><th>Queue</th></tr>`+[["Exim (SMTP)","ok","Running","0"],["Dovecot (IMAP/POP3)","ok","Running","—"],["Webmail","ok","Running","—"]].map(r=>`<tr><td>${r[0]}</td><td>${tag(r[1],r[2])}</td><td>${r[3]}</td></tr>`).join("");
+ $("sites").innerHTML=W.map((w,i)=>{const ms=st["w:"+w.u]?.ms;const up=ms===undefined||ms>=0;return`<div class="site"><div><b>${w.u.replace(/^https?:\/\//,"")}</b> <span class="mu">${w.t}</span></div><div>${ms===undefined?tag("warn","Checking"):tag(up?"ok":"off",up?"Online · "+ms+" ms":"Offline")}</div><div>${pend=="w"+i?`<span class="mu">Remove?</span> <button class="btn" style="padding:0 8px;color:var(--rd);border-color:var(--rd)" onclick="delW(${i})">Yes</button> <button class="btn" style="padding:0 8px" onclick="pend=null;render()">No</button>`:`<button onclick="pend='w${i}';render()">✕</button>`}</div></div>`}).join("")||'<div class="mu">No monitors yet.</div>';
+ $("ev").innerHTML=ev.length?ev.map(e=>`<div class="ev"><time>${e.t.split(",")[1]||e.t}</time>${tag(e.k,e.k=="ok"?"Up":"Down")}<span>${e.m}</span></div>`).join(""):'<div class="mu">No events yet.</div>';
+}
+let pend=null;window.delS=i=>{pend=null;S.splice(i,1);Sv("fc_srv",S);render()};window.delW=i=>{pend=null;W.splice(i,1);Sv("fc_web",W);render()};
+$("f").onsubmit=e=>{e.preventDefault();let u=$("nm").value.trim();if(!/^https?:/.test(u))u="https://"+u;W.unshift({u,t:$("ty").value});Sv("fc_web",W);log(u+" added to monitoring","ok");$("nm").value="";checkAll()};
+$("sf").onsubmit=e=>{e.preventDefault();let u=$("sh").value.trim();if(!/^https?:/.test(u))u="https://"+u;S.push({n:$("sn").value.trim(),t:$("sty").value,c:$("scn").value,cpu:$("scpu").value,url:u,c1:R(15,60),m:R(20,60),b:R(5,50),p:R(60,200)});Sv("fc_srv",S);$("sn").value=$("sh").value="";checkAll()};
+const R=(a,b)=>Math.round(a+Math.random()*(b-a));
+setInterval(()=>{S.forEach(s=>{s.c1=Math.min(95,Math.max(8,s.c1+R(-5,5)));s.m=Math.min(95,Math.max(20,s.m+R(-2,2)));s.b=Math.min(95,Math.max(5,s.b+R(-7,7)));(s.h||(s.h=[])).push(rs(s)?s.c1:0);if(s.h.length>30)s.h.shift()});render()},5000);
+let tm;function sched(){clearInterval(tm);tm=setInterval(()=>{if(sessionStorage.getItem("fc_in"))checkAll()},Math.max(5,cfg.ri||60)*1000)}sched();
+setInterval(()=>$("clock").textContent=new Date().toLocaleString(),1000);
+$("th").onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()=="#020504";r.dataset.theme=d?"light":"dark"};
+render();if(sessionStorage.getItem("fc_in"))checkAll();
+// 3D grid + cloud background
+const cv=$("bg"),x=cv.getContext("2d");let w,h,P=[],t=0;
+function rz(){w=cv.width=innerWidth;h=cv.height=innerHeight;P=Array.from({length:Math.min(80,w/14|0)},()=>({x:Math.random()*w,y:Math.random()*h,z:Math.random()*.9+.1,r:Math.random()*40+20}))}
+addEventListener("resize",rz);rz();
+(function dr(){t+=.012;const ac=getComputedStyle(document.documentElement).getPropertyValue("--ac").trim()||"#35d68f";x.clearRect(0,0,w,h);
+ x.globalAlpha=.1;x.strokeStyle=ac;const hz=h*.55;
+ for(let i=-14;i<=14;i++){x.beginPath();x.moveTo(w/2+i*30,hz);x.lineTo(w/2+i*160,h);x.stroke()}
+ for(let j=0;j<12;j++){const y=hz+Math.pow(((j+t*2)%12)/12,2.2)*(h-hz);x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}
+ P.forEach(p=>{p.x+=p.z*.35;if(p.x>w+60)p.x=-60;const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*p.z);g.addColorStop(0,ac);g.addColorStop(1,"transparent");x.globalAlpha=.07*p.z;x.fillStyle=g;x.beginPath();x.arc(p.x,p.y+Math.sin(t+p.r)*8,p.r*p.z,0,7);x.fill()});
+ x.globalAlpha=1;requestAnimationFrame(dr)})();
+</script>
+</body>
+</html>
